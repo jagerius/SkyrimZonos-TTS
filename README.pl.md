@@ -177,8 +177,9 @@ config.example.yaml   udokumentowana konfiguracja domyślna
 
 ## Licencje
 
-Kod w tym repo jest na licencji MIT (patrz [`LICENSE`](LICENSE)). Komponenty zewnętrzne
-są ściągane przy budowie/uruchomieniu i zostają przy własnych licencjach:
+Kod w tym repo jest na licencji MIT (patrz [`LICENSE`](LICENSE) i [`NOTICE`](NOTICE)).
+Komponenty zewnetrzne sa sciagane przy budowie/uruchomieniu i zostaja przy wlasnych
+licencjach:
 
 | Komponent | Licencja |
 |---|---|

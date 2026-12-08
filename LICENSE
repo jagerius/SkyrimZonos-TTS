@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This repository covers only the SkyrimZonos wrapper and its PowerShell scripts.
-Third-party components are fetched at build/run time under their own licenses:
-Zyphra ZONOS3-Mini code (MIT), ZONOS3-Mini weights (Apache-2.0 per the model
-card), gradio (Apache-2.0), httpx and numpy (BSD-3-Clause), pyyaml (MIT),
-ggml (MIT), zyphra-textnorm (MIT), fusealign-multilingual (Apache-2.0).
-See the Licenses section of README.md.

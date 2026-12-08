@@ -179,8 +179,9 @@ config.example.yaml   documented default configuration
 
 ## Licenses
 
-Your code in this repository is MIT licensed (see [`LICENSE`](LICENSE)). Third-party
-components are pulled in at build/run time and keep their own licenses:
+Your code in this repository is MIT licensed (see [`LICENSE`](LICENSE) and
+[`NOTICE`](NOTICE)). Third-party components are pulled in at build/run time and keep
+their own licenses:
 
 | Component | License |
 |---|---|

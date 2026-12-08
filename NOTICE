@@ -1,0 +1,19 @@
+NOTICE — trzeciej strony i ich licencje
+
+Ten repo opisuje tylko wrapper SkyrimZonos i jego skrypty PowerShell (MIT, zobacz
+LICENSE). Pozostale komponenty sa pobierane przy budowie/uruchomieniu i zachowuja
+wlasne licencje:
+
+  * Zyphra ZONOS3-Mini — kod (zonos3.cpp): MIT                     (budowany lokalnie)
+    https://github.com/Zyphra/ZONOS3-Mini
+  * Zyphra ZONOS3-Mini — wagi GGUF (pobierane przez Setup): Apache-2.0 (wg karty modelu)
+    https://huggingface.co/Zyphra/ZONOS3-Mini
+  * gradio 5.38.2: Apache-2.0
+  * httpx, numpy: BSD-3-Clause
+  * pyyaml: MIT
+  * ggml (submodul silnika): MIT
+  * zyphra-textnorm (submodul silnika): MIT
+  * fusealign-multilingual (submodul silnika): Apache-2.0
+
+espeak-ng (GPL-3.0) NIE jest uzywany — wrapper nigdy nie wola trasy fonemizacji silnika,
+ktorej jedyny ewentualny cień do GPL-owego binarnika przebiega przez dlopen.

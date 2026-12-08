@@ -1,0 +1,27 @@
+# Srodowisko / arteefakty buildu - nigdy nie trafia do repo
+logs/
+.venv/
+gguf/
+engine/
+output/
+cache/
+docs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+*.f32
+
+# Dwa katalogi uzytkownika (glosy i pelnopasmowe nadpisania) - tresc jest prywatna,
+# same katalogi zostaja w repo jako placeholdery.
+samples/*
+voices/*
+!samples/.gitkeep
+!voices/.gitkeep
+
+# Plik uzytkownika (kopia config.example.yaml tworzona przez Setup.ps1) - nie repo.
+/config.yaml
+
+# Sciezki executali silnika generowane przez scripts/build-engine.ps1 (lokalne dla maszyny).
+scripts/engine-paths.ps1

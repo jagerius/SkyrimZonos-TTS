@@ -1,0 +1,76 @@
+# SkyrimZonos — przykładowa konfiguracja (skopiuj do `config.yaml` w katalogu
+# projektu; schemat 1:1 wg DESIGN.md §8). Nadpisanie przez zmienne środowiskowe
+# w formie SZ_<SEKCJA>__<KLUCZ>, np. SZ_SERVER__PORT=7999 (kropka jest
+# nielegalna w środowisku Windows, stąd dwukresek). Ścieżki względne są liczone
+# od katalogu projektu; wartości poniżej = domyślne z zwycięskiego przebiegu E0.
+
+# Interfejs użytkownika (wrapper Gradio). Tylko loopback — brak ekspozycji LAN
+# i brak promptu zapory (DESIGN §11).
+server:
+  host: "127.0.0.1"
+  port: 7864
+
+# Silnik zonos3.cpp ggml-CUDA (decyzje SPIKE C1/C2: docs/spike-00-podsumowanie.md).
+# Executale powstają w buildzie MSVC; DLL-e ggml z build-cuda/bin/Release muszą
+# być na PATH przy starcie (ogarnia to Start.ps1 w E4). `full_mr` (E4.U6) to
+# pełny dekoder z opcjonalnego gguf/zac.gguf (~2,2 GB, Setup pobiera go z HF);
+# gdy pliku nie ma — serwer go nie wystawia i wrapper sam degraduje do
+# keep2_plain, start nie pada. Uwaga: kody języka — serwer odrzuca "en",
+# poprawny angielski to en_us.
+engine:
+  url: "http://127.0.0.1:1919"
+  server_exe: "engine/servers/ggml/build-cuda/Release/zonos3-server.exe"
+  spk_cli: "engine/servers/ggml/build-cuda/Release/spk-encoder-cli.exe"
+  voices_dir: "voices"
+  decoder: "full_mr"
+  language_fallback: "en_us"
+  timeout_s: 120
+
+# Klony głosu: cache embeddingów 192-d (pliki <sha256(bajtów WAV)>.npy pisane
+# przez spk-encoder-cli --cpu) oraz katalog próbek nadpisujących upload po stemie.
+# Klonowanie zawsze w trybie embedding (NIGDY reference w ścieżce gorącej, D2-B).
+clone:
+  cache_dir: "cache/embeddings"
+  samples_dir: "samples"
+  samples_override: true
+  max_ref_seconds: 60
+
+# Wydajność ścieżki gorącej. Budżet VRAM zmierzony w C2 (przyrost serwera
+# ~1749 MB), brak przymusu --zac-cpu, więc zac_device zostaje na gpu.
+# Zac_threads: null = automat silnika.
+# min_free_vram_gb: bramka VRAM przed startem — jeśli żadne GPU nie ma tyle
+# wolnego VRAM (max po wszystkich kartach z nvidia-smi), wrapper odmówi startu
+# komunikatem w logu. 0 = całkowicie wyłącza bramkę. Jednorazowe nadpisanie
+# bez edycji pliku: set SZ_SPEED__MIN_FREE_VRAM_GB=<float> przed start.bat.
+speed:
+  zac_device: "gpu"
+  zac_threads: null
+  # E4.U6: reference CFG (oficjalny default Zyphry dla embeddingu 1.5;
+  # HTTP default serwera 1.0 = wylaczone, ale < 1.0 = "nie wysylamy pola").
+  # Nie mylic z --batch serwera (zostaje 8) — to osobna dzwignia.
+  speaker_cfg_scale: 1.5
+  parallel_requests: 1
+  min_free_vram_gb: 4.0
+  priority: "high"
+  heartbeat_minutes: 15
+  output_keep_hours: 6
+
+# Strażnik toru mowy (E4.U9.M1): LACI (Localized Attention-Constrained
+# Inference) domyślnie wlaczony — naprawia ogon-belkot i zapetlenie kwestii
+# (raport docs/dok-laci-raport.md). LACI WYKLUCZA reference CFG (regula R14:
+# para laci + speaker_cfg_scale != 1 = HTTP 400): przy laci: true wrapper nie
+# wysyla pola speaker_cfg_scale w ogole, a loader startowy zbija wartosc > 1.0
+# do 1.0 z ostrzezeniem. Chcesz CFG 1.5 (jakosc promptu) — ustaw laci: false.
+# Dziala tylko, gdy silnik ma glowy LACI (--laci-heads, dokleja Start.ps1);
+# serwer bez nich = zadania ida bez 'laci' (degradacja, start nie pada).
+stability:
+  laci: true
+
+# Tekst kwestii z mody: usuwanie tagów w nawiasach kwadratowych przed żądaniem.
+text:
+  strip_bracket_tags: true
+
+# Logi: logs/skyrimzonos.log (rotacja) + status.json co heartbeat_minutes (§10).
+logging:
+  dir: "logs"
+  level: "INFO"

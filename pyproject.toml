@@ -1,0 +1,21 @@
+[project]
+name = "skyrimzonos"
+version = "0.1.0"
+description = "Skyrim Zonos TTS studio: Gradio frontend over zonos3.cpp ggml-CUDA backend"
+requires-python = ">=3.12"
+dependencies = [
+    "gradio==5.38.2",
+    "httpx",
+    "pyyaml",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
